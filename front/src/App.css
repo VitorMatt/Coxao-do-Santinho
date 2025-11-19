@@ -1,0 +1,242 @@
+:root {
+  --azul-escuro: #1e3a8a;
+  --azul-claro: #dbeafe;
+  --branco: #ffffff;
+  --cinza-claro: #f3f4f6;
+  --cinza: #9ca3af;
+  --texto: #1f2937;
+  --alerta: #ef4444;
+  --sucesso: #10b981;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, var(--azul-claro) 0%, var(--branco) 100%);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  color: var(--azul-escuro);
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.form {
+  background: var(--branco);
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(30, 58, 138, 0.1);
+  border: 1px solid var(--azul-claro);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+h2 {
+  color: var(--azul-escuro);
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+h3 {
+  color: var(--azul-escuro);
+  font-size: 1.25rem;
+  margin: 0 0 16px 0;
+  font-weight: 600;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-weight: 500;
+  color: var(--azul-escuro);
+  font-size: 0.875rem;
+}
+
+input, select {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--azul-claro);
+  background: var(--branco);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  color: var(--texto);
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--azul-escuro);
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+  background: var(--branco);
+}
+
+input[type="radio"] {
+  accent-color: var(--azul-escuro);
+  transform: scale(1.1);
+  margin-right: 8px;
+}
+
+button {
+  padding: 14px 28px;
+  border-radius: 12px;
+  background: var(--azul-escuro);
+  color: var(--branco);
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+button:hover {
+  background: #1e40af;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  background: var(--branco);
+}
+
+th {
+  background: var(--azul-escuro);
+  color: var(--branco);
+  font-weight: 600;
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--azul-claro);
+  font-size: 0.95rem;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover {
+  background: var(--azul-claro);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+li {
+  background: var(--branco);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--azul-claro);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: all 0.2s ease;
+}
+
+li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  border-color: var(--azul-escuro);
+}
+
+.estoque-baixo {
+  color: var(--alerta);
+  font-weight: 700;
+  padding: 4px 12px;
+  background: #fef2f2;
+  border-radius: 20px;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 20px 16px;
+    gap: 24px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .form {
+    padding: 24px 20px;
+  }
+
+  table {
+    font-size: 0.8rem;
+  }
+
+  th, td {
+    padding: 12px 8px;
+  }
+
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 16px 12px;
+  }
+
+  .form {
+    padding: 20px 16px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
